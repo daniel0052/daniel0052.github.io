@@ -223,7 +223,7 @@ test.describe('Fumaça geral', () => {
     await page.goto('/');
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /script-src 'self'/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/danielfariaslima\.dev\//);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/daniel0052\.github\.io\//);
     await page.waitForTimeout(500);
     expect(errors).toEqual([]);
   });

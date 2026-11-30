@@ -1,9 +1,9 @@
 # danielfariaslima.dev
 
-Portfólio de Daniel Farias Lima, desenvolvedor web júnior: um site de uma página, animado, com tema claro/escuro, habilidades, projetos e links de contato.
+Portfólio de Daniel Farias Lima, estagiário de desenvolvimento web: um site de uma página, animado, com tema claro/escuro, habilidades, projetos e links de contato.
 
 ## Stack
-Astro + TypeScript, CSS com design tokens, hospedado no GitHub Pages. Veja `docs/decisions.md`.
+Astro + TypeScript, CSS com design tokens, hospedado no GitHub Pages em https://daniel0052.github.io. Veja `docs/decisions.md`.
 
 ## Como rodar
 ```bash

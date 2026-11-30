@@ -10,7 +10,7 @@ Nada estava definido no `project.md`; tudo abaixo é proposta do agente.
 | Estilo | CSS com custom properties vindas de `design/tokens.json` | Sem dependência, controle total dos tokens | Tailwind; CSS-in-JS |
 | Animações | CSS + `IntersectionObserver`; **Motion** (motion.dev) só no hero se preciso | Leve, respeita `prefers-reduced-motion` | GSAP (mais pesado); Three.js (excesso) |
 | Back-end / Banco | **Nenhum** | Conteúdo em `src/data/*.ts`; contato por links | Headless CMS (fora do escopo) |
-| Hospedagem | **GitHub Pages** (escolha do dono, Q-06) + domínio `danielfariaslima.dev`, deploy por GitHub Actions | Grátis, junto do repositório, HTTPS. Sem cabeçalhos HTTP próprios: CSP vai em `<meta>` e HSTS vem do preload do `.dev` | Cloudflare Pages (permite `_headers`); Vercel |
+| Hospedagem | **GitHub Pages** (escolha do dono, Q-06) em `https://daniel0052.github.io` (repositório `daniel0052.github.io`), deploy por GitHub Actions. Domínio próprio fica para depois | Grátis, junto do repositório, HTTPS. Sem cabeçalhos HTTP próprios: CSP vai em `<meta>`; HSTS vem do preload do `github.io` | Cloudflare Pages (permite `_headers`); Vercel |
 | Arquitetura | Uma página, seções como componentes Astro | Simples de manter | Multi-página |
 | Testes | Fumaça: `astro check` + build, **Playwright** (links, responsivo, tema), **@axe-core/playwright** | Cobre testes da trilha `low`/`small` | Cypress; só Lighthouse CI |
 | CI | GitHub Actions: `npm ci`, `npm audit --audit-level=high`, check, build, testes | Controles mínimos de segurança | — |

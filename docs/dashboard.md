@@ -14,4 +14,4 @@ status: draft
 | Histórias | 6 (US-01 a US-06), 24 critérios de aceite |
 | Tarefas | 12 (T-01 a T-12), 11 concluídas (T-08: falta Lighthouse) · 48 testes de fumaça passando |
 | Dúvidas abertas | 4 não bloqueantes (Q-01, Q-02, Q-04, Q-07); conteúdo em `docs/content.md` aprovado |
-| Próximo passo | Commit, ativar GitHub Pages (Source: GitHub Actions), apontar o DNS e rodar Lighthouse (T-08) |
+| Próximo passo | apontar o DNS e rodar Lighthouse (T-08) |
