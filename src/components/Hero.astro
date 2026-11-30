@@ -1,0 +1,64 @@
+---
+import { profile } from '../data/profile';
+---
+<section class="hero" id="top">
+  <div class="container inner">
+    <h1>
+      <span class="line"><span>Olá, eu sou</span></span>
+      <span class="line"><span>{profile.name}</span></span>
+      <span class="line"><span class="grad">{profile.role}</span></span>
+    </h1>
+    <p class="tagline">
+      {profile.tagline}
+      <span class="sr-only">Gosto de {profile.roles.join(', ')}.</span>
+      <span class="rotator" aria-hidden="true">Foco em <code data-roles={JSON.stringify(profile.roles)}>{profile.roles[0]}</code><span class="caret"></span></span>
+    </p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#projects">Ver projetos <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#contact">Contato</a>
+    </div>
+  </div>
+  <a class="scroll" href="#about" aria-label="Rolar para Sobre"><span></span></a>
+</section>
+
+<script>
+  // Texto digitado com os focos do perfil (decorativo; leitor de tela recebe o sr-only).
+  const el = document.querySelector<HTMLElement>('[data-roles]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduced) {
+    const roles: string[] = JSON.parse(el.dataset.roles ?? '[]');
+    let i = 0, n = roles[0]?.length ?? 0, deleting = true;
+    const tick = () => {
+      const word = roles[i] ?? '';
+      n += deleting ? -1 : 1;
+      el.textContent = word.slice(0, n);
+      let delay = deleting ? 40 : 80;
+      if (!deleting && n >= word.length) { deleting = true; delay = 1800; }
+      else if (deleting && n <= 0) { deleting = false; i = (i + 1) % roles.length; delay = 300; }
+      setTimeout(tick, delay);
+    };
+    setTimeout(tick, 2200);
+  }
+</script>
+
+<style>
+  .hero { min-height: calc(100svh - 64px); display: grid; align-items: center; position: relative; padding: 48px 0 96px; }
+  h1 { font-size: clamp(2.6rem, 9vw, 6rem); margin: 24px 0; }
+  .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  /* US-01.AC-2: entrada termina em ~1,1 s, só transform/opacity (sem layout shift) */
+  .line > span { display: inline-block; animation: rise .8s var(--ease) both; }
+  .line:nth-child(2) > span { animation-delay: .12s; }
+  .line:nth-child(3) > span { animation-delay: .24s; }
+  .tagline { max-width: 560px; font-size: 1.15rem; color: var(--muted); animation: fade .8s .3s var(--ease) both; }
+  .rotator { display: block; margin-top: 8px; font-size: 1rem; }
+  .rotator code { font-family: var(--mono); color: var(--accent2); }
+  .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--accent2); animation: blink 1s steps(1) infinite; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; animation: fade .8s .4s var(--ease) both; }
+  .scroll { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; width: 26px; height: 42px; border: 2px solid var(--border); border-radius: 14px; }
+  .scroll span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: wheel 1.6s var(--ease) infinite; }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes wheel { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(14px); } }
+  @media (max-height: 640px) { .scroll { display: none; } }
+</style>

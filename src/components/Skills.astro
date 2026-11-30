@@ -1,0 +1,35 @@
+---
+import { skills, skillsSection } from '../data/skills';
+---
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">02 · tecnologias</span>
+      <h2 id="skills-title">{skillsSection.title}</h2>
+      <p class="muted lead">{skillsSection.text}</p>
+    </div>
+    <div class="groups">
+      {skills.map((g) => (
+        <div class="group">
+          <h3>{g.title}</h3>
+          <ul class="stagger">
+            {g.items.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lead { max-width: 640px; font-size: 1.1rem; }
+  .groups { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 32px; }
+  .group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+  h3 { color: var(--muted); font: 500 .9rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+  ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  li {
+    padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--border);
+    font-weight: 600; background: var(--bg);
+  }
+  li:hover { border-color: var(--accent); color: var(--accent); }
+</style>

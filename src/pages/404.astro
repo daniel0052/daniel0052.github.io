@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página não encontrada · danielfariaslima.dev">
+  <main id="main" class="nf container">
+    <p class="code grad">404</p>
+    <h1>Essa página se perdeu no grid.</h1>
+    <p class="muted">O endereço não existe ou foi movido.</p>
+    <a class="btn btn-primary" href="/">Voltar ao início</a>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: grid; place-content: center; text-align: center; gap: 8px; justify-items: center; }
+  .code { font: 700 clamp(6rem, 25vw, 12rem) var(--display); line-height: 1; margin: 0; }
+</style>

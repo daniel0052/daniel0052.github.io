@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia de design · danielfariaslima.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--r-sm:6px;--r-md:12px;--r-lg:20px;--r-pill:999px;--ease:cubic-bezier(.22,1,.36,1);
+    --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
+  [data-theme=dark]{--bg:#0B0D12;--surface:#151A26;--border:#262D3D;--text:#E8ECF4;--muted:#9AA3B5;--accent:#8B7BFF;--on-accent:#0B0D12;--accent2:#2EE6C5;--danger:#FF6B7A}
+  [data-theme=light]{--bg:#F7F8FB;--surface:#FFFFFF;--border:#DDE1EA;--text:#0E1220;--muted:#545D70;--accent:#5B3FE0;--on-accent:#FFFFFF;--accent2:#0B7C6B;--danger:#C42B3C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);
+    background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:48px 48px;background-attachment:fixed;transition:background-color .3s var(--ease),color .3s var(--ease)}
+  main{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 12px}
+  h1{font-size:clamp(2.5rem,7vw,4.5rem)} h2{font-size:1.75rem;margin-top:48px} h3{font-size:1.25rem}
+  .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .muted{color:var(--muted)} code{font-family:var(--mono);color:var(--accent2)}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+  .sw{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+  .sw div{height:64px} .sw p{margin:0;padding:8px 10px;font:12px var(--mono)}
+  .btn{min-height:44px;padding:0 20px;border-radius:var(--r-pill);border:1px solid transparent;font:600 1rem var(--body);cursor:pointer;
+    transition:transform .15s var(--ease),box-shadow .3s var(--ease)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px var(--accent)}
+  .btn:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+  .primary{background:var(--accent);color:var(--on-accent)} .ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  input{width:100%;max-width:360px;min-height:44px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);font:1rem var(--body)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;transition:transform .3s var(--ease),border-color .3s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .tag{display:inline-block;font:12px var(--mono);padding:2px 10px;border-radius:var(--r-pill);border:1px solid var(--border);color:var(--muted);margin:4px 4px 0 0}
+  a{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--r-md);overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border)} th{font-family:var(--display)}
+  .alert{border-left:4px solid var(--accent2);background:var(--surface);padding:14px 18px;border-radius:var(--r-sm)}
+  .alert.err{border-color:var(--danger)}
+  .reveal{opacity:0;transform:translateY(16px);animation:in .7s var(--ease) forwards}
+  .reveal:nth-child(2){animation-delay:.1s}.reveal:nth-child(3){animation-delay:.2s}
+  @keyframes in{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <code>design/preview.html</code>
+    <button class="btn ghost" id="t" aria-label="Alternar tema">◐ Tema</button>
+  </div>
+
+  <section>
+    <p class="muted reveal">Olá, eu sou</p>
+    <h1 class="reveal">Daniel Farias Lima<br><span class="grad">Dev Web Júnior</span></h1>
+    <p class="muted reveal">Direção “Neon Grid”: escuro por padrão, violeta elétrico e ciano.</p>
+  </section>
+
+  <h2>Paleta</h2>
+  <div class="swatches" id="sw"></div>
+
+  <h2>Tipografia</h2>
+  <h1 style="font-size:2.5rem">Display · Space Grotesk</h1>
+  <h3>Título de seção</h3>
+  <p>Corpo em Inter 16px. Texto de leitura com boa altura de linha.</p>
+  <p class="muted">Texto secundário (muted).</p>
+  <p><code>const mono = "JetBrains Mono";</code></p>
+
+  <h2>Botões</h2>
+  <div class="row"><button class="btn primary">Ver projetos</button><button class="btn ghost">Contato</button></div>
+
+  <h2>Campo</h2>
+  <label for="f">Buscar projeto</label><input id="f" placeholder="ex.: React">
+
+  <h2>Cards</h2>
+  <div class="cards">
+    <article class="card"><h3>Projeto Alpha</h3><p class="muted">Descrição curta do projeto.</p><span class="tag">Astro</span><span class="tag">TS</span><p><a href="#">Demo</a> · <a href="#">Código</a></p></article>
+    <article class="card"><h3>Projeto Beta</h3><p class="muted">Outro projeto de exemplo.</p><span class="tag">React</span><span class="tag">CSS</span><p><a href="#">Código</a></p></article>
+  </div>
+
+  <h2>Tabela</h2>
+  <table><thead><tr><th>Tecnologia</th><th>Nível</th></tr></thead>
+  <tbody><tr><td>HTML/CSS</td><td>Avançado</td></tr><tr><td>JavaScript</td><td>Intermediário</td></tr></tbody></table>
+
+  <h2>Alertas</h2>
+  <div class="alert">Este site não coleta dados de visitantes.</div><br>
+  <div class="alert err">Página não encontrada (404).</div>
+</main>
+<script>
+  const h=document.documentElement;
+  document.getElementById('t').onclick=()=>{h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';draw()};
+  const names=['bg','surface','border','text','muted','accent','on-accent','accent2','danger'];
+  function draw(){const cs=getComputedStyle(h);document.getElementById('sw').innerHTML=names.map(n=>{const v=cs.getPropertyValue('--'+n).trim();return `<div class="sw"><div style="background:${v}"></div><p>${n}<br>${v}</p></div>`}).join('')}
+  draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+---
+import { email, links, contactSection } from '../data/contacts';
+---
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container box reveal">
+    <span class="eyebrow">05 · contato</span>
+    <h2 id="contact-title" class="grad">{contactSection.title}</h2>
+    <p class="muted">{contactSection.text}</p>
+    <ul class="list">
+      <li>
+        <!-- US-04.AC-3: href montado no navegador; o HTML não contém o e-mail. -->
+        <a class="btn btn-primary" href="#contact" data-email-user={email.user} data-email-domain={email.domain} target="_blank" rel="noopener noreferrer">
+          E-mail <span class="sr-only">(abre seu app de e-mail)</span>
+        </a>
+      </li>
+      {links.map((l) => (
+        <li>
+          <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label} <span class="sr-only">(abre em nova aba)</span> <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const rev = (s: string) => s.split('').reverse().join('');
+  document.querySelectorAll<HTMLAnchorElement>('[data-email-user]').forEach((a) => {
+    const addr = `${rev(a.dataset.emailUser ?? '')}@${rev(a.dataset.emailDomain ?? '')}`;
+    a.href = `mailto:${addr}`;
+    a.title = addr;
+  });
+</script>
+
+<style>
+  .box {
+    text-align: center; padding: clamp(40px, 8vw, 80px) 24px;
+    background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%);
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+  }
+  h2 { font-size: clamp(2.2rem, 7vw, 4rem); }
+  .list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 32px 0 0; }
+</style>

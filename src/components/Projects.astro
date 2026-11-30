@@ -1,0 +1,46 @@
+---
+import { projects } from '../data/projects';
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
+---
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">04 · projetos</span>
+      <h2 id="projects-title">Projetos</h2>
+    </div>
+    <ul class="cards stagger">
+      {projects.map((p) => (
+        <li class="card" data-tilt data-project>
+          <img src={p.image} alt={p.imageAlt} width="640" height="360" loading="lazy" decoding="async" />
+          <div class="body">
+            <h3>{p.title}</h3>
+            <p class="muted">{p.description}</p>
+            <ul class="tags" aria-label="Tecnologias">
+              {p.stack.map((s) => <li class="tag">{s}</li>)}
+            </ul>
+            <div class="links">
+              {p.demo && <a href={p.demo} {...ext}>Demo <span class="sr-only">de {p.title} (abre em nova aba)</span> ↗</a>}
+              {p.repo && <a href={p.repo} {...ext}>Código <span class="sr-only">de {p.title} (abre em nova aba)</span> ↗</a>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); list-style: none; padding: 0; margin: 32px 0 0; }
+  .card {
+    --rx: 0deg; --ry: 0deg;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden;
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform var(--base) var(--ease), border-color var(--base), box-shadow var(--base), opacity var(--slow) var(--ease);
+  }
+  .card:hover { border-color: var(--accent); box-shadow: 0 20px 50px -25px var(--accent); }
+  img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .body { padding: 20px 22px 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 16px; }
+  .links { display: flex; gap: 20px; }
+  .links a { display: inline-flex; align-items: center; min-height: var(--touch); font-weight: 600; }
+</style>

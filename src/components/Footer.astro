@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container row">
+    <p>© {year} {profile.name}</p>
+    <!-- NFR-SEC-05: aviso de privacidade -->
+    <p class="muted" data-privacy>Privacidade: este site não usa cookies nem coleta dados de visitantes.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: .9rem; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  p { margin: 0; }
+</style>

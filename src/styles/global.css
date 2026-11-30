@@ -1,0 +1,111 @@
+/* Tokens: design/tokens.json */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+:root {
+  --r-sm: 6px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+  --fast: 150ms; --base: 300ms; --slow: 700ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --touch: 44px;
+  --mx: 50%; --my: 30%;
+  color-scheme: dark;
+}
+:root, [data-theme='dark'] {
+  --bg: #0B0D12; --surface: #151A26; --border: #262D3D; --text: #E8ECF4; --muted: #9AA3B5;
+  --accent: #8B7BFF; --on-accent: #0B0D12; --accent2: #2EE6C5; --danger: #FF6B7A;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F7F8FB; --surface: #FFFFFF; --border: #DDE1EA; --text: #0E1220; --muted: #545D70;
+  --accent: #5B3FE0; --on-accent: #FFFFFF; --accent2: #0B7C6B; --danger: #C42B3C;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #F7F8FB; --surface: #FFFFFF; --border: #DDE1EA; --text: #0E1220; --muted: #545D70;
+    --accent: #5B3FE0; --on-accent: #FFFFFF; --accent2: #0B7C6B; --danger: #C42B3C;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg); color: var(--text);
+  font: 16px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--base) var(--ease), color var(--base) var(--ease);
+}
+/* Grade de fundo + brilho que segue o mouse */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(600px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 85%);
+  opacity: .6;
+}
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0 0 .5em; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.section { padding: clamp(72px, 12vw, 140px) 0; }
+.eyebrow { font: 14px var(--mono); color: var(--accent2); margin-bottom: 12px; display: block; }
+.muted { color: var(--muted); }
+.grad {
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--touch); padding: 0 22px; border-radius: var(--r-pill);
+  border: 1px solid transparent; font: 600 1rem var(--body); text-decoration: none; cursor: pointer;
+  transition: transform var(--fast) var(--ease), box-shadow var(--base) var(--ease), background-color var(--base);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { box-shadow: 0 10px 30px -10px var(--accent); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--accent); }
+
+.tag {
+  display: inline-block; font: 13px var(--mono); padding: 3px 12px;
+  border-radius: var(--r-pill); border: 1px solid var(--border); color: var(--muted);
+}
+
+/* Revelar ao rolar: só esconde se o JS estiver ativo (.js no <html>) */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .stagger > * { opacity: 0; transform: translateY(16px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js .stagger.is-visible > * { opacity: 1; transform: none; }
+.stagger > :nth-child(2) { transition-delay: 60ms; } .stagger > :nth-child(3) { transition-delay: 120ms; }
+.stagger > :nth-child(4) { transition-delay: 180ms; } .stagger > :nth-child(5) { transition-delay: 240ms; }
+.stagger > :nth-child(6) { transition-delay: 300ms; } .stagger > :nth-child(n+7) { transition-delay: 360ms; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; }
+.skip:focus { top: 12px; }
+
+/* US-01.AC-3 / NFR-03: sem movimento quando pedido; mantém só opacidade */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-property: opacity, background-color, color !important; }
+  .js .reveal, .js .stagger > * { transform: none !important; }
+}

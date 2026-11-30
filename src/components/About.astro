@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile';
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container grid">
+    <div class="reveal">
+      <span class="eyebrow">01 · sobre</span>
+      <h2 id="about-title">Sobre mim</h2>
+    </div>
+    <div class="reveal text">
+      {profile.bio.map((p) => <p>{p}</p>)}
+      <p class="muted">📍 {profile.location}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 24px 64px; grid-template-columns: 1fr; }
+  .text { font-size: 1.125rem; }
+  @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1.6fr; } }
+</style>

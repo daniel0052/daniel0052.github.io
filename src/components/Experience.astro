@@ -1,0 +1,81 @@
+---
+// US-06: experiência e formação em linha do tempo.
+import { experience, education } from '../data/experience';
+
+const months = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const fmt = (iso: string) => {
+  const [y, m] = iso.split('-');
+  return `${months[Number(m) - 1]} ${y}`;
+};
+---
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">03 · trajetória</span>
+      <h2 id="experience-title">Experiência e formação</h2>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 class="col-title">Experiência</h3>
+        <ol class="timeline stagger" data-experience>
+          {experience.map((e) => (
+            <li>
+              <p class="when">
+                <time datetime={e.start}>{fmt(e.start)}</time> –{' '}
+                {e.end ? <time datetime={e.end}>{fmt(e.end)}</time> : <span class="now">Atual</span>}
+              </p>
+              <h4>{e.role}</h4>
+              <p class="org">{e.org}{e.mode && <> · {e.mode}</>}</p>
+              <ul class="highlights">
+                {e.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="col-title">Formação</h3>
+        <ol class="timeline stagger" data-education>
+          {education.map((e) => (
+            <li>
+              <p class="when">
+                <time datetime={e.start}>{fmt(e.start)}</time> – <time datetime={e.end}>{fmt(e.end)}</time>
+                {e.expected && <span class="muted"> (previsão)</span>}
+              </p>
+              <h4>{e.course}</h4>
+              <p class="org">{e.institution}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; gap: 40px 64px; margin-top: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1.3fr 1fr; } }
+  .col-title { color: var(--muted); font: 500 .9rem var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--accent), var(--accent2), transparent);
+  }
+  .timeline > li { position: relative; padding-bottom: 32px; }
+  .timeline > li::before {
+    content: ''; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--accent);
+  }
+  .when { font: 14px var(--mono); color: var(--accent2); margin-bottom: 6px; }
+  .now {
+    display: inline-block; padding: 0 10px; border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--accent2) 15%, transparent); color: var(--text);
+  }
+  h4 { font: 700 1.2rem/1.25 var(--display); margin: 0 0 4px; }
+  .org { color: var(--muted); margin-bottom: 10px; }
+  .highlights { margin: 0; padding-left: 18px; }
+  .highlights li { margin-bottom: 6px; }
+  .highlights li::marker { color: var(--accent); }
+</style>
