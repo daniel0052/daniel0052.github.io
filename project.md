@@ -15,7 +15,7 @@ created_at: 2026-11-29
 # danielfariaslima.dev
 
 ## Resumo
-Portifolio para desenvolvedor junior em desenvolviment web
+Portfólio pessoal de um estagiário em desenvolvimento web.
 
 **Problema:** _A definir._
 
@@ -28,7 +28,7 @@ _A definir._
 
 **Conteúdo existente:** -
 
-**Ação principal:** Visualizar, entrar em contato via link href target blank.
+**Ação principal:** Conhecer o portfólio e entrar em contato por links externos (abrem em nova aba).
 
 ## Risco
 **Trilha:** BAIXA: o agente conduz sem portões de revisão; testes de fumaça.
@@ -60,14 +60,14 @@ _Nenhuma._
 | Modelos por papel | _Automático, conforme orchestration.md._ |
 
 ## Público-alvo
-- **Quem:** Recrutadores, outros desenvolvedores.
-- **Faixa etária:** 18 a 35 anos 
-- **Contexto de uso:** Mostrar minhas habilidades
-- **Dispositivo principal:** ambos
-- **Familiaridade com tecnologia:** alta
-- **Acessibilidade:** Mínimo como modo claro e escuro
-- **Deve transmitir:** Domínio em design com uma página dinâmica com animações, criatividade, habilidades minha, projeto, etc.
+- **Quem:** Recrutadores e outros desenvolvedores.
+- **Faixa etária:** 18 a 35 anos.
+- **Contexto de uso:** Conhecer minha trajetória, as tecnologias que uso e os projetos em que trabalhei.
+- **Dispositivo principal:** Celular e computador.
+- **Familiaridade com tecnologia:** Alta.
+- **Acessibilidade:** Básica, com modo claro e escuro.
+- **Deve transmitir:** Cuidado com o design, numa página dinâmica e animada; criatividade; e uma visão honesta das minhas habilidades e projetos.
 
 ## Visual
 **Direção escolhida:** _Nenhuma: o agente propõe a partir do público-alvo e do tom._
-Tom: Moderno com ideia de surpreender. · Marca/referências: -
+Tom: Moderno, com a proposta de surpreender. · Marca/referências: -
